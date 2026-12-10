@@ -10,6 +10,11 @@ const FIELD_CLASS =
   "mt-2 w-full border-b border-foreground/15 bg-transparent py-2 text-foreground outline-none transition-colors focus:border-foreground/40";
 const CONTACT_LINK_CLASS = "mt-1 inline-block text-lg transition-colors hover:text-foreground/70";
 
+// The form stays hidden until it is connected to a sending service (see the
+// TODO in handleSubmit) — until then it would confirm messages that never
+// leave the browser.
+const FORM_ENABLED: boolean = false;
+
 export function ContactContent({
   lang,
   email,
@@ -50,7 +55,7 @@ export function ContactContent({
 
   return (
     <div ref={containerRef} className="container-page pb-section">
-      <div className="grid gap-16 sm:grid-cols-2">
+      <div className={`grid gap-16 ${FORM_ENABLED ? "sm:grid-cols-2" : ""}`}>
         <div data-reveal-section className="space-y-8">
           <div data-reveal className="space-y-4">
             <div>
@@ -91,75 +96,77 @@ export function ContactContent({
           </p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          data-reveal-section
-          className="glass space-y-6 rounded-panel border border-white/55 p-8 sm:p-10"
-        >
-          {sent ? (
-            <p role="status" className="text-lg text-foreground/80">
-              {form.success}
-            </p>
-          ) : (
-            <>
-              <div data-reveal>
-                <label htmlFor="contact-name" className="type-label">
-                  {form.name}
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  className={FIELD_CLASS}
-                />
-              </div>
-              <div data-reveal>
-                <label htmlFor="contact-email" className="type-label">
-                  {form.email}
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  className={FIELD_CLASS}
-                />
-              </div>
-              <div data-reveal>
-                <label htmlFor="contact-phone" className="type-label">
-                  {form.phone}
-                </label>
-                <input
-                  id="contact-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  className={FIELD_CLASS}
-                />
-              </div>
-              <div data-reveal>
-                <label htmlFor="contact-message" className="type-label">
-                  {form.message}
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={4}
-                  className={`${FIELD_CLASS} resize-none`}
-                />
-              </div>
-              <div data-reveal>
-                <CtaButton>{form.submit}</CtaButton>
-              </div>
-              <p data-reveal className="text-sm text-foreground/50">
-                <RichText value={form.privacy} lang={lang} />
+        {FORM_ENABLED && (
+          <form
+            onSubmit={handleSubmit}
+            data-reveal-section
+            className="glass space-y-6 rounded-panel border border-white/55 p-8 sm:p-10"
+          >
+            {sent ? (
+              <p role="status" className="text-lg text-foreground/80">
+                {form.success}
               </p>
-            </>
-          )}
-        </form>
+            ) : (
+              <>
+                <div data-reveal>
+                  <label htmlFor="contact-name" className="type-label">
+                    {form.name}
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    className={FIELD_CLASS}
+                  />
+                </div>
+                <div data-reveal>
+                  <label htmlFor="contact-email" className="type-label">
+                    {form.email}
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    className={FIELD_CLASS}
+                  />
+                </div>
+                <div data-reveal>
+                  <label htmlFor="contact-phone" className="type-label">
+                    {form.phone}
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    className={FIELD_CLASS}
+                  />
+                </div>
+                <div data-reveal>
+                  <label htmlFor="contact-message" className="type-label">
+                    {form.message}
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    className={`${FIELD_CLASS} resize-none`}
+                  />
+                </div>
+                <div data-reveal>
+                  <CtaButton>{form.submit}</CtaButton>
+                </div>
+                <p data-reveal className="text-sm text-foreground/50">
+                  <RichText value={form.privacy} lang={lang} />
+                </p>
+              </>
+            )}
+          </form>
+        )}
       </div>
     </div>
   );
